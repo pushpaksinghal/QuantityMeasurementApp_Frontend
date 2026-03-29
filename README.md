@@ -1,1 +1,0 @@
-# QuantityMeasurementApp_Frontend uc-19

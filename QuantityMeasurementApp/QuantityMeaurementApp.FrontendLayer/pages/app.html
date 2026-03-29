@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quantity Measurement App</title>
+  <link rel="stylesheet" href="../css/app.css"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <h1 class="app-title">Welcome To Quantity Measurement</h1>
+    <div class="header-right">
+      <span class="user-email" id="userEmail"></span>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="app-card">
+
+      <!-- Type Selection -->
+      <section class="section">
+        <p class="section-label">CHOOSE TYPE</p>
+        <div class="type-grid">
+          <button class="type-card active" data-type="length" onclick="selectType(this)">
+            <span class="type-icon">📏</span>
+            <span>Length</span>
+          </button>
+          <button class="type-card" data-type="weight" onclick="selectType(this)">
+            <span class="type-icon">⚖️</span>
+            <span>Weight</span>
+          </button>
+          <button class="type-card" data-type="temperature" onclick="selectType(this)">
+            <span class="type-icon">🌡️</span>
+            <span>Temperature</span>
+          </button>
+          <button class="type-card" data-type="volume" onclick="selectType(this)">
+            <span class="type-icon">🧪</span>
+            <span>Volume</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Action Selection -->
+      <section class="section">
+        <p class="section-label">CHOOSE ACTION</p>
+        <div class="action-tabs">
+          <button class="action-tab active" data-action="comparison" onclick="selectAction(this)">Comparison</button>
+          <button class="action-tab" data-action="conversion" onclick="selectAction(this)">Conversion</button>
+          <button class="action-tab" data-action="arithmetic" onclick="selectAction(this)">Arithmetic</button>
+        </div>
+      </section>
+
+      <!-- ── COMPARISON PANEL ── -->
+      <section id="panel-comparison" class="op-panel">
+        <div class="input-row">
+          <div class="input-block">
+            <p class="input-label">FROM</p>
+            <input type="number" id="cmp-val1" class="qty-input" value="1"/>
+            <select id="cmp-unit1" class="unit-select"></select>
+          </div>
+          <div class="input-block">
+            <p class="input-label">TO</p>
+            <input type="number" id="cmp-val2" class="qty-input" value="1000"/>
+            <select id="cmp-unit2" class="unit-select"></select>
+          </div>
+        </div>
+        <button class="go-btn" onclick="runComparison()">Compare</button>
+        <div id="cmp-result" class="result-box hidden"></div>
+      </section>
+
+      <!-- ── CONVERSION PANEL ── -->
+      <section id="panel-conversion" class="op-panel hidden">
+        <div class="input-row">
+          <div class="input-block">
+            <p class="input-label">FROM</p>
+            <input type="number" id="conv-val" class="qty-input" value="1"/>
+            <select id="conv-srcUnit" class="unit-select"></select>
+          </div>
+          <div class="input-block">
+            <p class="input-label">TO UNIT</p>
+            <div class="qty-input display-only">&nbsp;</div>
+            <select id="conv-tgtUnit" class="unit-select"></select>
+          </div>
+        </div>
+        <button class="go-btn" onclick="runConversion()">Convert</button>
+        <div id="conv-result" class="result-box hidden"></div>
+      </section>
+
+      <!-- ── ARITHMETIC PANEL ── -->
+      <section id="panel-arithmetic" class="op-panel hidden">
+        <div class="arith-op-row">
+          <label class="arith-label">OPERATION</label>
+          <div class="arith-ops">
+            <button class="op-btn active" data-op="same-add" onclick="selectOp(this)">＋ Add</button>
+            <button class="op-btn" data-op="same-subtract" onclick="selectOp(this)">－ Subtract</button>
+            <button class="op-btn" data-op="divide" onclick="selectOp(this)">÷ Divide</button>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-block">
+            <p class="input-label">VALUE 1</p>
+            <input type="number" id="arith-val1" class="qty-input" value="1"/>
+            <select id="arith-unit1" class="unit-select"></select>
+          </div>
+          <div class="op-symbol" id="opSymbol">+</div>
+          <div class="input-block">
+            <p class="input-label">VALUE 2</p>
+            <input type="number" id="arith-val2" class="qty-input" value="1"/>
+            <select id="arith-unit2" class="unit-select"></select>
+          </div>
+        </div>
+
+        <!-- Target unit row (shown for add/subtract) -->
+        <div id="targetUnitRow" class="target-row">
+          <label class="arith-label">RESULT IN</label>
+          <select id="arith-targetUnit" class="unit-select unit-select--inline"></select>
+        </div>
+
+        <button class="go-btn" onclick="runArithmetic()">Calculate</button>
+        <div id="arith-result" class="result-box hidden"></div>
+      </section>
+
+      <!-- ── ERROR ── -->
+      <div id="globalError" class="error-banner hidden"></div>
+
+    </div>
+  </main>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

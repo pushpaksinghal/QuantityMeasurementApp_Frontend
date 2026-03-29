@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Login</title>
+</head>
+<body>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get("token");
+        const email = params.get("email");
+
+        if (token) {
+            localStorage.setItem("qma_token", token);
+            localStorage.setItem("qma_email", email || "");
+            window.location.href = "pages/app.html";
+        } else {
+            alert("Google login failed");
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
