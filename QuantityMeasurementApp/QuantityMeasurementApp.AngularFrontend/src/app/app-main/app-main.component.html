@@ -1,0 +1,157 @@
+<!-- Header -->
+<header class="app-header">
+  <h1 class="app-title">Welcome To Quantity Measurement</h1>
+  <div class="header-right">
+    <span class="user-email">{{ userEmail }}</span>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</header>
+
+<main class="app-main">
+  <div class="app-card">
+
+    <!-- Type Selection -->
+    <section class="section">
+      <p class="section-label">CHOOSE TYPE</p>
+      <div class="type-grid">
+        @for (card of typeCards; track card.type) {
+          <button
+            class="type-card"
+            [class.active]="currentType === card.type"
+            (click)="selectType(card.type)">
+            <span class="type-icon">{{ card.icon }}</span>
+            <span>{{ card.label }}</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- Action Selection -->
+    <section class="section">
+      <p class="section-label">CHOOSE ACTION</p>
+      <div class="action-tabs">
+        <button class="action-tab" [class.active]="currentAction === 'comparison'"  (click)="selectAction('comparison')">Comparison</button>
+        <button class="action-tab" [class.active]="currentAction === 'conversion'"  (click)="selectAction('conversion')">Conversion</button>
+        <button class="action-tab" [class.active]="currentAction === 'arithmetic'"  (click)="selectAction('arithmetic')">Arithmetic</button>
+      </div>
+    </section>
+
+    <!-- COMPARISON PANEL -->
+    @if (currentAction === 'comparison') {
+      <section class="op-panel">
+        <div class="input-row">
+          <div class="input-block">
+            <p class="input-label">FROM</p>
+            <input type="number" [(ngModel)]="cmpVal1" class="qty-input" />
+            <select [(ngModel)]="cmpUnit1" class="unit-select">
+              @for (u of units; track u) {
+                <option [value]="u">{{ unitLabels[u] }}</option>
+              }
+            </select>
+          </div>
+          <div class="input-block">
+            <p class="input-label">TO</p>
+            <input type="number" [(ngModel)]="cmpVal2" class="qty-input" />
+            <select [(ngModel)]="cmpUnit2" class="unit-select">
+              @for (u of units; track u) {
+                <option [value]="u">{{ unitLabels[u] }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <button class="go-btn" (click)="runComparison()" [disabled]="loading">Compare</button>
+        @if (cmpResult) {
+          <div class="result-box" [ngClass]="cmpResult.cls" [innerHTML]="cmpResult.html"></div>
+        }
+      </section>
+    }
+
+    <!-- CONVERSION PANEL -->
+    @if (currentAction === 'conversion') {
+      <section class="op-panel">
+        <div class="input-row">
+          <div class="input-block">
+            <p class="input-label">FROM</p>
+            <input type="number" [(ngModel)]="convVal" class="qty-input" />
+            <select [(ngModel)]="convSrcUnit" class="unit-select">
+              @for (u of units; track u) {
+                <option [value]="u">{{ unitLabels[u] }}</option>
+              }
+            </select>
+          </div>
+          <div class="input-block">
+            <p class="input-label">TO UNIT</p>
+            <div class="qty-input display-only">&nbsp;</div>
+            <select [(ngModel)]="convTgtUnit" class="unit-select">
+              @for (u of units; track u) {
+                <option [value]="u">{{ unitLabels[u] }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <button class="go-btn" (click)="runConversion()" [disabled]="loading">Convert</button>
+        @if (convResult) {
+          <div class="result-box" [innerHTML]="convResult.html"></div>
+        }
+      </section>
+    }
+
+    <!-- ARITHMETIC PANEL -->
+    @if (currentAction === 'arithmetic') {
+      <section class="op-panel">
+        <div class="arith-op-row">
+          <label class="arith-label">OPERATION</label>
+          <div class="arith-ops">
+            <button class="op-btn" [class.active]="currentOp === 'same-add'"      (click)="selectOp('same-add')">+ Add</button>
+            <button class="op-btn" [class.active]="currentOp === 'same-subtract'" (click)="selectOp('same-subtract')">- Subtract</button>
+            <button class="op-btn" [class.active]="currentOp === 'divide'"        (click)="selectOp('divide')">/ Divide</button>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-block">
+            <p class="input-label">VALUE 1</p>
+            <input type="number" [(ngModel)]="arithVal1" class="qty-input" />
+            <select [(ngModel)]="arithUnit1" class="unit-select">
+              @for (u of units; track u) {
+                <option [value]="u">{{ unitLabels[u] }}</option>
+              }
+            </select>
+          </div>
+          <div class="op-symbol">{{ opSymbol }}</div>
+          <div class="input-block">
+            <p class="input-label">VALUE 2</p>
+            <input type="number" [(ngModel)]="arithVal2" class="qty-input" />
+            <select [(ngModel)]="arithUnit2" class="unit-select">
+              @for (u of units; track u) {
+                <option [value]="u">{{ unitLabels[u] }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        @if (showTargetUnit) {
+          <div class="target-row">
+            <label class="arith-label">RESULT IN</label>
+            <select [(ngModel)]="arithTargetUnit" class="unit-select unit-select--inline">
+              @for (u of units; track u) {
+                <option [value]="u">{{ unitLabels[u] }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        <button class="go-btn" (click)="runArithmetic()" [disabled]="loading">Calculate</button>
+        @if (arithResult) {
+          <div class="result-box" [innerHTML]="arithResult.html"></div>
+        }
+      </section>
+    }
+
+    <!-- Global Error -->
+    @if (globalError) {
+      <div class="error-banner">{{ globalError }}</div>
+    }
+
+  </div>
+</main>

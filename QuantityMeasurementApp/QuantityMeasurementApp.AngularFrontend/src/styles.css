@@ -1,0 +1,27 @@
+/* ── Global Reset & Variables ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:    #4361ee;
+  --primary-lt: #e8eeff;
+  --accent:     #8f0910;
+  --bg:         #eef2ff;
+  --card:       #ffffff;
+  --text:       #1a1a2e;
+  --muted:      #6c757d;
+  --border:     #d1d9e0;
+  --border-lt:  #d1d1d1;
+  --button:     #6bee43;
+  --button-lt:  #c3e2ba;
+  --success:    #10b981;
+  --danger:     #ef4444;
+  --radius:     14px;
+  --shadow:     0 4px 24px rgba(67,97,238,0.10);
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #3b3b3b;
+  min-height: 100vh;
+  color: var(--text);
+}
