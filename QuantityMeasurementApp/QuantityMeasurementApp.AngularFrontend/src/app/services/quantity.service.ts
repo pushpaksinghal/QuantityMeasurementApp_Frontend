@@ -29,8 +29,8 @@ export class QuantityService {
   constructor(private http: HttpClient) {}
 
   private url(type: string, endpoint: string): string {
-    return `${environment.apiUrl}/Quantity/${type}/${endpoint}`;
-  }
+  return `${environment.apiUrl}/api/quantity/${type}/${endpoint}`;
+}
 
   compare(
     type: string,
