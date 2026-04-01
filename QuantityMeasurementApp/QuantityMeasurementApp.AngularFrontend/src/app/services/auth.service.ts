@@ -56,20 +56,13 @@ export class AuthService {
   /**
    * Save user session data
    */
-  private saveSession(res: AuthResponse): void {
-    if (res.token) {
-      localStorage.setItem(this.TOKEN_KEY, res.token);
-    }
-    if (res.email) {
-      localStorage.setItem(this.EMAIL_KEY, res.email);
-    }
-    // Save additional fields if available
-    if ((res as any).userId) {
-      localStorage.setItem(this.USER_ID_KEY, (res as any).userId);
-    }
-    if ((res as any).userName) {
-      localStorage.setItem(this.USER_NAME_KEY, (res as any).userName);
-    }
+ private saveSession(res: AuthResponse): void {
+    // Handle both camelCase (token) and PascalCase (Token) just in case
+    const token = res.token ?? (res as any).Token;
+    const email = res.email ?? (res as any).Email;
+
+    if (token) localStorage.setItem(this.TOKEN_KEY, token);
+    if (email) localStorage.setItem(this.EMAIL_KEY, email);
   }
 
   /**
